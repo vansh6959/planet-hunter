@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet Hunter: hide a planet</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #tries { height: 300px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  .result { font-size: 18px; margin: 12px 0 4px; max-width: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Hide a planet</h1>
+      <p class="soft" style="margin:4px 0 0">You hide it in a real star's recording. The finder tries to catch it. <a href="index.html">Back to the graphs</a></p>
+    </div>
+    <div class="control fit">
+      <label for="star">Star</label>
+      <select id="star"></select>
+    </div>
+  </header>
+
+  <section>
+    <h2>1. Make your planet</h2>
+    <div class="controls">
+      <div class="control">
+        <label for="size">Width: <b id="sizeText"></b></label>
+        <input id="size" type="range" min="0" max="100" step="1" value="60">
+      </div>
+      <div class="control">
+        <label for="year">Year: <b id="yearText"></b></label>
+        <input id="year" type="range" min="0" max="100" step="1" value="50">
+      </div>
+    </div>
+    <p id="facts"></p>
+    <div class="plot"><canvas id="recording" role="img" aria-label="The star's brightness with your planet hidden in it"></canvas></div>
+    <p class="soft">Triangles mark where you hid the dips. The finder does not get to see them.</p>
+  </section>
+
+  <section>
+    <h2>2. Will the finder catch it?</h2>
+    <div class="buttons">
+      <button type="button" class="main" data-guess="yes">Yes, it will</button>
+      <button type="button" class="main" data-guess="no">No, it will miss</button>
+      <span id="score" class="soft"></span>
+    </div>
+    <div aria-live="polite">
+      <p class="result" id="result"></p>
+      <p id="why"></p>
+    </div>
+    <div id="foldedBox" hidden>
+      <h3>What the finder saw after stacking</h3>
+      <div class="plot"><canvas id="folded" role="img" aria-label="All orbits stacked at the finder's best orbit"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Your tries on this star</h2>
+    <p class="soft">Keep hiding planets and you will draw the finder's limit yourself. Bigger planets are higher up, longer years are further right.</p>
+    <div class="plot"><canvas id="tries" role="img" aria-label="Every planet you hid on this star, caught or missed"></canvas></div>
+  </section>
+</main>
+<script src="game_data.js"></script>
+<script src="finder.js"></script>
+<script src="graph.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* Shared by index.html and fly.html */
+/* Shared by all pages */
 :root {
   color-scheme: dark;
   --page: #101010; --panel: #191919; --edge: #333333; --grid: #2a2a2a;
