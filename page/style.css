@@ -1,0 +1,45 @@
+/* Shared by index.html and fly.html */
+:root {
+  color-scheme: dark;
+  --page: #101010; --panel: #191919; --edge: #333333; --grid: #2a2a2a;
+  --ink: #efefef; --soft: #a8a8a8;
+  --blue: #338ced; --orange: #e76624;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+h2 { font-size: 20px; line-height: 1.3; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 20px 0 4px; }
+p { margin: 0 0 12px; max-width: 72ch; }
+.soft { color: var(--soft); }
+section { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 20px; margin-top: 20px; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: end; margin: 12px 0; }
+.control { display: flex; flex-direction: column; gap: 4px; flex: 1 1 min(240px, 100%); min-width: 0; }
+.control.fit { flex: 0 0 auto; }
+label { font-size: 14px; }
+label b, .number { font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--orange); }
+.tick { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+.tick input { width: 18px; height: 18px; accent-color: var(--orange); }
+select, button { font: inherit; color: var(--ink); background: #262626; border: 1px solid #555555; border-radius: 6px; padding: 7px 14px; min-height: 40px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { background: #333333; }
+button.main { background: var(--orange); border-color: var(--orange); color: #101010; font-weight: 600; }
+button.main:hover:not(:disabled) { background: #f47d40; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.plot { position: relative; }
+canvas { display: block; width: 100%; }
+#recording { height: 280px; }
+#spectrum { height: 190px; cursor: pointer; }
+#folded { height: 300px; }
+.tip { position: absolute; top: 0; left: 0; pointer-events: none; background: #000000; border: 1px solid #555555; border-radius: 4px; padding: 3px 8px; font-size: 13px; white-space: nowrap; visibility: hidden; }
+.verdict { border-top: 1px solid var(--edge); margin: 14px 0 0; padding-top: 12px; max-width: none; }
+.verdict b { color: var(--ink); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 8px 0; }
+th, td { text-align: left; padding: 6px 24px 6px 0; border-bottom: 1px solid var(--edge); font-weight: 400; white-space: nowrap; }
+th { color: var(--soft); font-size: 14px; }
+a { color: #6db0f5; }

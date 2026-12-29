@@ -1,0 +1,4 @@
+# Big or rebuildable: star recordings and Python packages can be downloaded again
+data/
+.venv/
+__pycache__/

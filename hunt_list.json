@@ -1,0 +1,1282 @@
+[
+ {
+  "tic": 158624542,
+  "sector": 106,
+  "radius": 0.63117,
+  "mass": 0.612811,
+  "temperature": 3850,
+  "magnitude": 8.7045
+ },
+ {
+  "tic": 224270730,
+  "sector": 106,
+  "radius": 0.457555,
+  "mass": 0.45459,
+  "temperature": 3491,
+  "magnitude": 9.80069
+ },
+ {
+  "tic": 7151484,
+  "sector": 106,
+  "radius": 0.438721,
+  "mass": 0.434402,
+  "temperature": 3403,
+  "magnitude": 9.87974
+ },
+ {
+  "tic": 251847100,
+  "sector": 106,
+  "radius": 0.555409,
+  "mass": 0.550094,
+  "temperature": 3970,
+  "magnitude": 10.0822
+ },
+ {
+  "tic": 169304011,
+  "sector": 106,
+  "radius": 0.2982,
+  "mass": 0.274566,
+  "temperature": 3437,
+  "magnitude": 10.2985
+ },
+ {
+  "tic": 155897369,
+  "sector": 106,
+  "radius": 0.401233,
+  "mass": 0.392871,
+  "temperature": 3568,
+  "magnitude": 10.3184
+ },
+ {
+  "tic": 47465993,
+  "sector": 106,
+  "radius": 0.599132,
+  "mass": 0.58738,
+  "temperature": 3866,
+  "magnitude": 10.3343
+ },
+ {
+  "tic": 251847101,
+  "sector": 106,
+  "radius": 0.478107,
+  "mass": 0.476006,
+  "temperature": 3810,
+  "magnitude": 10.6287
+ },
+ {
+  "tic": 326446019,
+  "sector": 106,
+  "radius": 0.473217,
+  "mass": 0.470972,
+  "temperature": 3297,
+  "magnitude": 10.7758
+ },
+ {
+  "tic": 218970017,
+  "sector": 106,
+  "radius": 0.272734,
+  "mass": 0.245846,
+  "temperature": 3273,
+  "magnitude": 10.8406
+ },
+ {
+  "tic": 224269420,
+  "sector": 106,
+  "radius": 0.207998,
+  "mass": 0.176961,
+  "temperature": 3171,
+  "magnitude": 10.8922
+ },
+ {
+  "tic": 419012256,
+  "sector": 2,
+  "radius": 0.634221,
+  "mass": 0.64,
+  "temperature": 4081.06,
+  "magnitude": 6.4221
+ },
+ {
+  "tic": 52121469,
+  "sector": 2,
+  "radius": 0.514709,
+  "mass": 0.512403,
+  "temperature": 3424,
+  "magnitude": 7.50023
+ },
+ {
+  "tic": 278779899,
+  "sector": 2,
+  "radius": 0.535694,
+  "mass": 0.532206,
+  "temperature": 3806,
+  "magnitude": 8.089
+ },
+ {
+  "tic": 204325307,
+  "sector": 2,
+  "radius": 0.622442,
+  "mass": 0.67,
+  "temperature": 4314,
+  "magnitude": 8.279
+ },
+ {
+  "tic": 41859985,
+  "sector": 2,
+  "radius": 0.529069,
+  "mass": 0.526039,
+  "temperature": 3918,
+  "magnitude": 8.53106
+ },
+ {
+  "tic": 38462407,
+  "sector": 2,
+  "radius": 0.583696,
+  "mass": 0.574579,
+  "temperature": 3840,
+  "magnitude": 8.68639
+ },
+ {
+  "tic": 231279823,
+  "sector": 2,
+  "radius": 0.460762,
+  "mass": 0.457976,
+  "temperature": 3592,
+  "magnitude": 8.70466
+ },
+ {
+  "tic": 9210746,
+  "sector": 2,
+  "radius": 0.555151,
+  "mass": 0.549864,
+  "temperature": 3406,
+  "magnitude": 8.72831
+ },
+ {
+  "tic": 100104021,
+  "sector": 2,
+  "radius": 0.645993,
+  "mass": 0.75,
+  "temperature": 4692,
+  "magnitude": 8.7526
+ },
+ {
+  "tic": 111184885,
+  "sector": 2,
+  "radius": 0.639791,
+  "mass": 0.66,
+  "temperature": 4243,
+  "magnitude": 8.8566
+ },
+ {
+  "tic": 251883728,
+  "sector": 2,
+  "radius": 0.536992,
+  "mass": 0.533404,
+  "temperature": 3886,
+  "magnitude": 8.8954
+ },
+ {
+  "tic": 231064564,
+  "sector": 2,
+  "radius": 0.641048,
+  "mass": 0.67,
+  "temperature": 4304,
+  "magnitude": 9.0612
+ },
+ {
+  "tic": 251823163,
+  "sector": 2,
+  "radius": 0.52315,
+  "mass": 0.520463,
+  "temperature": 3562,
+  "magnitude": 9.07659
+ },
+ {
+  "tic": 27965513,
+  "sector": 2,
+  "radius": 0.563131,
+  "mass": 0.556914,
+  "temperature": 3860,
+  "magnitude": 9.14712
+ },
+ {
+  "tic": 220526731,
+  "sector": 2,
+  "radius": 0.37591,
+  "mass": 0.364054,
+  "temperature": 3455,
+  "magnitude": 9.15095
+ },
+ {
+  "tic": 5656273,
+  "sector": 2,
+  "radius": 0.587235,
+  "mass": 0.577547,
+  "temperature": 3815,
+  "magnitude": 9.2107
+ },
+ {
+  "tic": 434106275,
+  "sector": 2,
+  "radius": 0.385531,
+  "mass": 0.375057,
+  "temperature": 3537,
+  "magnitude": 9.21465
+ },
+ {
+  "tic": 13060575,
+  "sector": 2,
+  "radius": 0.425124,
+  "mass": 0.419528,
+  "temperature": 3565,
+  "magnitude": 9.217
+ },
+ {
+  "tic": 9007748,
+  "sector": 2,
+  "radius": 0.535906,
+  "mass": 0.532402,
+  "temperature": 3899,
+  "magnitude": 9.23968
+ },
+ {
+  "tic": 231055581,
+  "sector": 2,
+  "radius": 0.287941,
+  "mass": 0.262919,
+  "temperature": 3284,
+  "magnitude": 9.26953
+ },
+ {
+  "tic": 348839788,
+  "sector": 2,
+  "radius": 0.556023,
+  "mass": 0.55064,
+  "temperature": 3797,
+  "magnitude": 9.29995
+ },
+ {
+  "tic": 232065974,
+  "sector": 2,
+  "radius": 0.588632,
+  "mass": 0.66,
+  "temperature": 4210.4,
+  "magnitude": 9.3222
+ },
+ {
+  "tic": 229066244,
+  "sector": 2,
+  "radius": 0.600895,
+  "mass": 0.588818,
+  "temperature": 3808,
+  "magnitude": 9.35871
+ },
+ {
+  "tic": 201232873,
+  "sector": 2,
+  "radius": 0.639189,
+  "mass": 0.63,
+  "temperature": 4050,
+  "magnitude": 9.369
+ },
+ {
+  "tic": 155895820,
+  "sector": 2,
+  "radius": 0.587256,
+  "mass": 0.577565,
+  "temperature": 3509,
+  "magnitude": 9.39362
+ },
+ {
+  "tic": 300037819,
+  "sector": 2,
+  "radius": 0.575857,
+  "mass": 0.567929,
+  "temperature": 3836,
+  "magnitude": 9.46831
+ },
+ {
+  "tic": 308183430,
+  "sector": 2,
+  "radius": 0.625641,
+  "mass": 0.608524,
+  "temperature": 3863,
+  "magnitude": 9.47246
+ },
+ {
+  "tic": 273864083,
+  "sector": 2,
+  "radius": 0.320911,
+  "mass": 0.300606,
+  "temperature": 3588,
+  "magnitude": 9.48341
+ },
+ {
+  "tic": 150139182,
+  "sector": 2,
+  "radius": 0.573582,
+  "mass": 0.56598,
+  "temperature": 3764,
+  "magnitude": 9.51253
+ },
+ {
+  "tic": 144446304,
+  "sector": 2,
+  "radius": 0.621764,
+  "mass": 0.605493,
+  "temperature": 3927,
+  "magnitude": 9.53877
+ },
+ {
+  "tic": 396697919,
+  "sector": 2,
+  "radius": 0.427084,
+  "mass": 0.421687,
+  "temperature": 3457,
+  "magnitude": 9.54199
+ },
+ {
+  "tic": 231017428,
+  "sector": 2,
+  "radius": 0.48837,
+  "mass": 0.486444,
+  "temperature": 3530,
+  "magnitude": 9.60304
+ },
+ {
+  "tic": 204291257,
+  "sector": 2,
+  "radius": 0.4539,
+  "mass": 0.450713,
+  "temperature": 3622,
+  "magnitude": 9.61031
+ },
+ {
+  "tic": 141025090,
+  "sector": 2,
+  "radius": 0.503233,
+  "mass": 0.501242,
+  "temperature": 3512,
+  "magnitude": 9.617
+ },
+ {
+  "tic": 204291254,
+  "sector": 2,
+  "radius": 0.452514,
+  "mass": 0.449237,
+  "temperature": 3622,
+  "magnitude": 9.61874
+ },
+ {
+  "tic": 206660104,
+  "sector": 2,
+  "radius": 0.51404,
+  "mass": 0.511759,
+  "temperature": 3673,
+  "magnitude": 9.63865
+ },
+ {
+  "tic": 201791255,
+  "sector": 2,
+  "radius": 0.508414,
+  "mass": 0.50631,
+  "temperature": 3787,
+  "magnitude": 9.68083
+ },
+ {
+  "tic": 155945004,
+  "sector": 2,
+  "radius": 0.466448,
+  "mass": 0.46394,
+  "temperature": 3495,
+  "magnitude": 9.71299
+ },
+ {
+  "tic": 150359500,
+  "sector": 2,
+  "radius": 0.364844,
+  "mass": 0.351337,
+  "temperature": 3286,
+  "magnitude": 9.74783
+ },
+ {
+  "tic": 7143630,
+  "sector": 2,
+  "radius": 0.610759,
+  "mass": 0.68,
+  "temperature": 4348.4,
+  "magnitude": 9.7701
+ },
+ {
+  "tic": 47423224,
+  "sector": 2,
+  "radius": 0.229703,
+  "mass": 0.199236,
+  "temperature": 3172,
+  "magnitude": 9.78166
+ },
+ {
+  "tic": 47506328,
+  "sector": 2,
+  "radius": 0.445151,
+  "mass": 0.441351,
+  "temperature": 3570,
+  "magnitude": 9.80006
+ },
+ {
+  "tic": 167365279,
+  "sector": 2,
+  "radius": 0.607235,
+  "mass": 0.593952,
+  "temperature": 3773,
+  "magnitude": 9.80315
+ },
+ {
+  "tic": 188662097,
+  "sector": 2,
+  "radius": 0.616652,
+  "mass": 0.66,
+  "temperature": 4210,
+  "magnitude": 9.8403
+ },
+ {
+  "tic": 33734143,
+  "sector": 2,
+  "radius": 0.601632,
+  "mass": 0.589419,
+  "temperature": 3878,
+  "magnitude": 9.85753
+ },
+ {
+  "tic": 206354321,
+  "sector": 2,
+  "radius": 0.522288,
+  "mass": 0.519646,
+  "temperature": 3770,
+  "magnitude": 9.87057
+ },
+ {
+  "tic": 206684620,
+  "sector": 2,
+  "radius": 0.626044,
+  "mass": 0.608838,
+  "temperature": 3704,
+  "magnitude": 9.87412
+ },
+ {
+  "tic": 166788138,
+  "sector": 2,
+  "radius": 0.473507,
+  "mass": 0.471272,
+  "temperature": 3264,
+  "magnitude": 9.90097
+ },
+ {
+  "tic": 306574570,
+  "sector": 2,
+  "radius": 0.496934,
+  "mass": 0.495017,
+  "temperature": 3320,
+  "magnitude": 9.90152
+ },
+ {
+  "tic": 220433100,
+  "sector": 2,
+  "radius": 0.648019,
+  "mass": 0.62564,
+  "temperature": 3675,
+  "magnitude": 9.91175
+ },
+ {
+  "tic": 254301851,
+  "sector": 2,
+  "radius": 0.619127,
+  "mass": 0.603421,
+  "temperature": 3937,
+  "magnitude": 9.9126
+ },
+ {
+  "tic": 355426648,
+  "sector": 2,
+  "radius": 0.489203,
+  "mass": 0.487284,
+  "temperature": 3567,
+  "magnitude": 9.91721
+ },
+ {
+  "tic": 201881092,
+  "sector": 2,
+  "radius": 0.335762,
+  "mass": 0.31775,
+  "temperature": 3339,
+  "magnitude": 9.92955
+ },
+ {
+  "tic": 169747226,
+  "sector": 2,
+  "radius": 0.449501,
+  "mass": 0.44602,
+  "temperature": 3597,
+  "magnitude": 9.93298
+ },
+ {
+  "tic": 169765791,
+  "sector": 2,
+  "radius": 0.644355,
+  "mass": 0.622879,
+  "temperature": 3917,
+  "magnitude": 9.95278
+ },
+ {
+  "tic": 255686621,
+  "sector": 2,
+  "radius": 0.624895,
+  "mass": 0.607942,
+  "temperature": 3940,
+  "magnitude": 9.96312
+ },
+ {
+  "tic": 234517168,
+  "sector": 2,
+  "radius": 0.390282,
+  "mass": 0.380469,
+  "temperature": 3367,
+  "magnitude": 9.96477
+ },
+ {
+  "tic": 201228876,
+  "sector": 2,
+  "radius": 0.593639,
+  "mass": 0.582868,
+  "temperature": 3862,
+  "magnitude": 9.96532
+ },
+ {
+  "tic": 89545504,
+  "sector": 2,
+  "radius": 0.43867,
+  "mass": 0.434348,
+  "temperature": 3813,
+  "magnitude": 9.97379
+ },
+ {
+  "tic": 369707376,
+  "sector": 2,
+  "radius": 0.325963,
+  "mass": 0.306432,
+  "temperature": 3456,
+  "magnitude": 9.99426
+ },
+ {
+  "tic": 167892002,
+  "sector": 2,
+  "radius": 0.642794,
+  "mass": 0.63,
+  "temperature": 4056,
+  "magnitude": 10.0138
+ },
+ {
+  "tic": 234507537,
+  "sector": 2,
+  "radius": 0.388604,
+  "mass": 0.378559,
+  "temperature": 3534,
+  "magnitude": 10.0397
+ },
+ {
+  "tic": 349484401,
+  "sector": 2,
+  "radius": 0.401065,
+  "mass": 0.392682,
+  "temperature": 3503,
+  "magnitude": 10.0452
+ },
+ {
+  "tic": 33949202,
+  "sector": 2,
+  "radius": 0.497515,
+  "mass": 0.495594,
+  "temperature": 3442,
+  "magnitude": 10.0725
+ },
+ {
+  "tic": 198035628,
+  "sector": 2,
+  "radius": 0.62396,
+  "mass": 0.67,
+  "temperature": 4273,
+  "magnitude": 10.0838
+ },
+ {
+  "tic": 444154816,
+  "sector": 2,
+  "radius": 0.621506,
+  "mass": 0.605291,
+  "temperature": 3918,
+  "magnitude": 10.0865
+ },
+ {
+  "tic": 50436541,
+  "sector": 2,
+  "radius": 0.645351,
+  "mass": 0.7,
+  "temperature": 4443,
+  "magnitude": 10.1277
+ },
+ {
+  "tic": 114819742,
+  "sector": 2,
+  "radius": 0.428476,
+  "mass": 0.423217,
+  "temperature": 3590,
+  "magnitude": 10.1289
+ },
+ {
+  "tic": 12858588,
+  "sector": 2,
+  "radius": 0.645088,
+  "mass": 0.69,
+  "temperature": 4431,
+  "magnitude": 10.1411
+ },
+ {
+  "tic": 207086667,
+  "sector": 2,
+  "radius": 0.632724,
+  "mass": 0.614009,
+  "temperature": 3649,
+  "magnitude": 10.1495
+ },
+ {
+  "tic": 33715210,
+  "sector": 2,
+  "radius": 0.6023,
+  "mass": 0.63,
+  "temperature": 4053,
+  "magnitude": 10.2033
+ },
+ {
+  "tic": 199729914,
+  "sector": 2,
+  "radius": 0.517793,
+  "mass": 0.515363,
+  "temperature": 3721,
+  "magnitude": 10.209
+ },
+ {
+  "tic": 183532804,
+  "sector": 2,
+  "radius": 0.338724,
+  "mass": 0.321174,
+  "temperature": 3283,
+  "magnitude": 10.2145
+ },
+ {
+  "tic": 120459870,
+  "sector": 2,
+  "radius": 0.278637,
+  "mass": 0.252444,
+  "temperature": 3281,
+  "magnitude": 10.2255
+ },
+ {
+  "tic": 425998706,
+  "sector": 2,
+  "radius": 0.395805,
+  "mass": 0.386736,
+  "temperature": 3519,
+  "magnitude": 10.2399
+ },
+ {
+  "tic": 441056242,
+  "sector": 2,
+  "radius": 0.528947,
+  "mass": 0.525925,
+  "temperature": 3877,
+  "magnitude": 10.2479
+ },
+ {
+  "tic": 175490502,
+  "sector": 2,
+  "radius": 0.485649,
+  "mass": 0.483695,
+  "temperature": 3517,
+  "magnitude": 10.2634
+ },
+ {
+  "tic": 55758201,
+  "sector": 2,
+  "radius": 0.585301,
+  "mass": 0.575927,
+  "temperature": 3835,
+  "magnitude": 10.2867
+ },
+ {
+  "tic": 175405764,
+  "sector": 2,
+  "radius": 0.570831,
+  "mass": 0.563612,
+  "temperature": 3839,
+  "magnitude": 10.2884
+ },
+ {
+  "tic": 311410723,
+  "sector": 2,
+  "radius": 0.630571,
+  "mass": 0.65,
+  "temperature": 4156,
+  "magnitude": 10.2928
+ },
+ {
+  "tic": 402319281,
+  "sector": 2,
+  "radius": 0.641207,
+  "mass": 0.620494,
+  "temperature": 3723,
+  "magnitude": 10.3052
+ },
+ {
+  "tic": 350861314,
+  "sector": 2,
+  "radius": 0.647295,
+  "mass": 0.67,
+  "temperature": 4317,
+  "magnitude": 10.3137
+ },
+ {
+  "tic": 120606992,
+  "sector": 2,
+  "radius": 0.626795,
+  "mass": 0.62,
+  "temperature": 3988,
+  "magnitude": 10.3265
+ },
+ {
+  "tic": 55452078,
+  "sector": 2,
+  "radius": 0.575588,
+  "mass": 0.567699,
+  "temperature": 3886,
+  "magnitude": 10.3413
+ },
+ {
+  "tic": 270622053,
+  "sector": 2,
+  "radius": 0.642542,
+  "mass": 0.62,
+  "temperature": 3994,
+  "magnitude": 10.3468
+ },
+ {
+  "tic": 389628260,
+  "sector": 2,
+  "radius": 0.56828,
+  "mass": 0.62,
+  "temperature": 3985,
+  "magnitude": 10.351
+ },
+ {
+  "tic": 177307808,
+  "sector": 2,
+  "radius": 0.562639,
+  "mass": 0.68,
+  "temperature": 4330.9,
+  "magnitude": 10.3578
+ },
+ {
+  "tic": 207177270,
+  "sector": 2,
+  "radius": 0.609867,
+  "mass": 0.64,
+  "temperature": 4113,
+  "magnitude": 10.3662
+ },
+ {
+  "tic": 270480629,
+  "sector": 2,
+  "radius": 0.552307,
+  "mass": 0.547325,
+  "temperature": 3725,
+  "magnitude": 10.3863
+ },
+ {
+  "tic": 49646386,
+  "sector": 2,
+  "radius": 0.623279,
+  "mass": 0.67,
+  "temperature": 4263,
+  "magnitude": 10.3907
+ },
+ {
+  "tic": 332517210,
+  "sector": 2,
+  "radius": 0.585079,
+  "mass": 0.67,
+  "temperature": 4308.5,
+  "magnitude": 10.4116
+ },
+ {
+  "tic": 141623174,
+  "sector": 2,
+  "radius": 0.52363,
+  "mass": 0.65,
+  "temperature": 4126,
+  "magnitude": 10.4184
+ },
+ {
+  "tic": 176954932,
+  "sector": 2,
+  "radius": 0.37165,
+  "mass": 0.359165,
+  "temperature": 3349,
+  "magnitude": 10.4291
+ },
+ {
+  "tic": 12421103,
+  "sector": 2,
+  "radius": 0.593203,
+  "mass": 0.62,
+  "temperature": 3993,
+  "magnitude": 10.4367
+ },
+ {
+  "tic": 224225152,
+  "sector": 2,
+  "radius": 0.4216,
+  "mass": 0.415636,
+  "temperature": 3350,
+  "magnitude": 10.4635
+ },
+ {
+  "tic": 115444114,
+  "sector": 2,
+  "radius": 0.562681,
+  "mass": 0.55652,
+  "temperature": 3912,
+  "magnitude": 10.4657
+ },
+ {
+  "tic": 145962185,
+  "sector": 2,
+  "radius": 0.458477,
+  "mass": 0.455565,
+  "temperature": 3502,
+  "magnitude": 10.4709
+ },
+ {
+  "tic": 300443029,
+  "sector": 2,
+  "radius": 0.41123,
+  "mass": 0.404099,
+  "temperature": 3556,
+  "magnitude": 10.4743
+ },
+ {
+  "tic": 150188736,
+  "sector": 2,
+  "radius": 0.536042,
+  "mass": 0.532528,
+  "temperature": 3720,
+  "magnitude": 10.4883
+ },
+ {
+  "tic": 38759628,
+  "sector": 2,
+  "radius": 0.347011,
+  "mass": 0.330754,
+  "temperature": 3316,
+  "magnitude": 10.4964
+ },
+ {
+  "tic": 234502983,
+  "sector": 2,
+  "radius": 0.62074,
+  "mass": 0.66,
+  "temperature": 4224.4,
+  "magnitude": 10.5124
+ },
+ {
+  "tic": 238027971,
+  "sector": 2,
+  "radius": 0.543755,
+  "mass": 0.539603,
+  "temperature": 3640,
+  "magnitude": 10.5178
+ },
+ {
+  "tic": 204292726,
+  "sector": 2,
+  "radius": 0.621911,
+  "mass": 0.71,
+  "temperature": 4496,
+  "magnitude": 10.5183
+ },
+ {
+  "tic": 246862726,
+  "sector": 2,
+  "radius": 0.445978,
+  "mass": 0.442241,
+  "temperature": 3554,
+  "magnitude": 10.5199
+ },
+ {
+  "tic": 201293938,
+  "sector": 2,
+  "radius": 0.549857,
+  "mass": 0.545126,
+  "temperature": 3751,
+  "magnitude": 10.5316
+ },
+ {
+  "tic": 434100291,
+  "sector": 2,
+  "radius": 0.510271,
+  "mass": 0.508115,
+  "temperature": 3298,
+  "magnitude": 10.5357
+ },
+ {
+  "tic": 261156988,
+  "sector": 2,
+  "radius": 0.621163,
+  "mass": 0.605023,
+  "temperature": 3879,
+  "magnitude": 10.5488
+ },
+ {
+  "tic": 220015458,
+  "sector": 2,
+  "radius": 0.572361,
+  "mass": 0.56493,
+  "temperature": 3745,
+  "magnitude": 10.5565
+ },
+ {
+  "tic": 204352055,
+  "sector": 2,
+  "radius": 0.563553,
+  "mass": 0.557284,
+  "temperature": 3891,
+  "magnitude": 10.5807
+ },
+ {
+  "tic": 63695926,
+  "sector": 2,
+  "radius": 0.405134,
+  "mass": 0.397265,
+  "temperature": 3390,
+  "magnitude": 10.5809
+ },
+ {
+  "tic": 281764259,
+  "sector": 2,
+  "radius": 0.407816,
+  "mass": 0.400276,
+  "temperature": 3592,
+  "magnitude": 10.5929
+ },
+ {
+  "tic": 228507265,
+  "sector": 2,
+  "radius": 0.612527,
+  "mass": 0.598191,
+  "temperature": 3740,
+  "magnitude": 10.5992
+ },
+ {
+  "tic": 50381137,
+  "sector": 2,
+  "radius": 0.476023,
+  "mass": 0.473866,
+  "temperature": 3522,
+  "magnitude": 10.6026
+ },
+ {
+  "tic": 166671318,
+  "sector": 2,
+  "radius": 0.628724,
+  "mass": 0.63,
+  "temperature": 4027,
+  "magnitude": 10.6029
+ },
+ {
+  "tic": 309702890,
+  "sector": 2,
+  "radius": 0.486695,
+  "mass": 0.484753,
+  "temperature": 3686,
+  "magnitude": 10.6042
+ },
+ {
+  "tic": 177308913,
+  "sector": 2,
+  "radius": 0.417173,
+  "mass": 0.410725,
+  "temperature": 3452,
+  "magnitude": 10.606
+ },
+ {
+  "tic": 41031598,
+  "sector": 2,
+  "radius": 0.501141,
+  "mass": 0.499182,
+  "temperature": 3752,
+  "magnitude": 10.6104
+ },
+ {
+  "tic": 155919039,
+  "sector": 2,
+  "radius": 0.505087,
+  "mass": 0.503061,
+  "temperature": 3860,
+  "magnitude": 10.6104
+ },
+ {
+  "tic": 38515255,
+  "sector": 2,
+  "radius": 0.626439,
+  "mass": 0.66,
+  "temperature": 4203,
+  "magnitude": 10.6156
+ },
+ {
+  "tic": 234520515,
+  "sector": 2,
+  "radius": 0.556249,
+  "mass": 0.55084,
+  "temperature": 3711,
+  "magnitude": 10.6226
+ },
+ {
+  "tic": 220014932,
+  "sector": 2,
+  "radius": 0.539953,
+  "mass": 0.536129,
+  "temperature": 3844,
+  "magnitude": 10.634
+ },
+ {
+  "tic": 175411371,
+  "sector": 2,
+  "radius": 0.589796,
+  "mass": 0.579683,
+  "temperature": 3774,
+  "magnitude": 10.6345
+ },
+ {
+  "tic": 144432482,
+  "sector": 2,
+  "radius": 0.474654,
+  "mass": 0.472456,
+  "temperature": 3459,
+  "magnitude": 10.6356
+ },
+ {
+  "tic": 234516309,
+  "sector": 2,
+  "radius": 0.629642,
+  "mass": 0.61163,
+  "temperature": 3889,
+  "magnitude": 10.636
+ },
+ {
+  "tic": 188626904,
+  "sector": 2,
+  "radius": 0.35056,
+  "mass": 0.334855,
+  "temperature": 3449,
+  "magnitude": 10.6402
+ },
+ {
+  "tic": 198076363,
+  "sector": 2,
+  "radius": 0.603578,
+  "mass": 0.68,
+  "temperature": 4369.1,
+  "magnitude": 10.6654
+ },
+ {
+  "tic": 177237464,
+  "sector": 2,
+  "radius": 0.506487,
+  "mass": 0.50443,
+  "temperature": 3755,
+  "magnitude": 10.6773
+ },
+ {
+  "tic": 9697711,
+  "sector": 2,
+  "radius": 0.32289,
+  "mass": 0.302887,
+  "temperature": 3231,
+  "magnitude": 10.6793
+ },
+ {
+  "tic": 224275455,
+  "sector": 2,
+  "radius": 0.386822,
+  "mass": 0.37653,
+  "temperature": 3454,
+  "magnitude": 10.6802
+ },
+ {
+  "tic": 167308252,
+  "sector": 2,
+  "radius": 0.371077,
+  "mass": 0.358508,
+  "temperature": 3423,
+  "magnitude": 10.6828
+ },
+ {
+  "tic": 140998116,
+  "sector": 2,
+  "radius": 0.355976,
+  "mass": 0.34111,
+  "temperature": 3431,
+  "magnitude": 10.6901
+ },
+ {
+  "tic": 254298069,
+  "sector": 2,
+  "radius": 0.493804,
+  "mass": 0.491899,
+  "temperature": 3405,
+  "magnitude": 10.6903
+ },
+ {
+  "tic": 270378356,
+  "sector": 2,
+  "radius": 0.579,
+  "mass": 0.570607,
+  "temperature": 3593,
+  "magnitude": 10.7093
+ },
+ {
+  "tic": 169765529,
+  "sector": 2,
+  "radius": 0.646496,
+  "mass": 0.624494,
+  "temperature": 3952,
+  "magnitude": 10.7146
+ },
+ {
+  "tic": 218977074,
+  "sector": 2,
+  "radius": 0.595384,
+  "mass": 0.584307,
+  "temperature": 3897,
+  "magnitude": 10.7184
+ },
+ {
+  "tic": 55399276,
+  "sector": 2,
+  "radius": 0.363406,
+  "mass": 0.34968,
+  "temperature": 3426,
+  "magnitude": 10.7316
+ },
+ {
+  "tic": 175398384,
+  "sector": 2,
+  "radius": 0.438711,
+  "mass": 0.434391,
+  "temperature": 3409,
+  "magnitude": 10.7316
+ },
+ {
+  "tic": 175373614,
+  "sector": 2,
+  "radius": 0.544881,
+  "mass": 0.540628,
+  "temperature": 3632,
+  "magnitude": 10.7336
+ },
+ {
+  "tic": 140635646,
+  "sector": 2,
+  "radius": 0.438936,
+  "mass": 0.434636,
+  "temperature": 3659,
+  "magnitude": 10.7359
+ },
+ {
+  "tic": 160113108,
+  "sector": 2,
+  "radius": 0.553005,
+  "mass": 0.54795,
+  "temperature": 3887,
+  "magnitude": 10.7376
+ },
+ {
+  "tic": 246846007,
+  "sector": 2,
+  "radius": 0.571689,
+  "mass": 0.564351,
+  "temperature": 3734,
+  "magnitude": 10.7533
+ },
+ {
+  "tic": 220576274,
+  "sector": 2,
+  "radius": 0.567328,
+  "mass": 0.63,
+  "temperature": 4009,
+  "magnitude": 10.7557
+ },
+ {
+  "tic": 175294254,
+  "sector": 2,
+  "radius": 0.505815,
+  "mass": 0.503773,
+  "temperature": 3911,
+  "magnitude": 10.7631
+ },
+ {
+  "tic": 234506911,
+  "sector": 2,
+  "radius": 0.590838,
+  "mass": 0.580548,
+  "temperature": 3526,
+  "magnitude": 10.7682
+ },
+ {
+  "tic": 201753428,
+  "sector": 2,
+  "radius": 0.605257,
+  "mass": 0.592357,
+  "temperature": 3518,
+  "magnitude": 10.7691
+ },
+ {
+  "tic": 233966493,
+  "sector": 2,
+  "radius": 0.462918,
+  "mass": 0.460243,
+  "temperature": 3861,
+  "magnitude": 10.7785
+ },
+ {
+  "tic": 255617226,
+  "sector": 2,
+  "radius": 0.631361,
+  "mass": 0.68,
+  "temperature": 4378.7,
+  "magnitude": 10.7865
+ },
+ {
+  "tic": 279674929,
+  "sector": 2,
+  "radius": 0.328588,
+  "mass": 0.309461,
+  "temperature": 3259,
+  "magnitude": 10.7908
+ },
+ {
+  "tic": 183529631,
+  "sector": 2,
+  "radius": 0.47276,
+  "mass": 0.4705,
+  "temperature": 3455,
+  "magnitude": 10.7909
+ }
+]

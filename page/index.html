@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet Hunter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Planet Hunter</h1>
+      <p class="soft" style="margin:4px 0 0">Real star recordings from NASA's TESS telescope. Find the planet yourself, then <a id="flyLink" href="fly.html">fly there in 3D</a>.</p>
+    </div>
+    <div class="control fit">
+      <label for="star">Star</label>
+      <select id="star"></select>
+    </div>
+  </header>
+
+  <section>
+    <h2>1. Catch dips with a limit</h2>
+    <p class="soft">Each blue dot is one brightness reading. Dots below the dashed line turn orange. Drag the line, or use the slider.</p>
+    <div class="controls">
+      <div class="control">
+        <label for="limit">Limit: <b id="limitText"></b></label>
+        <input id="limit" type="range" min="0.5" max="25" step="0.5" value="5">
+      </div>
+      <div class="control">
+        <label for="points">Low readings in a row to make a dip: <b id="pointsText"></b></label>
+        <input id="points" type="range" min="1" max="20" step="1" value="5">
+      </div>
+      <label class="tick"><input id="smooth" type="checkbox"> Remove slow waves</label>
+    </div>
+    <div class="plot"><canvas id="recording" role="img" aria-label="Brightness of the star over time"></canvas><div class="tip"></div></div>
+    <p class="verdict" id="simpleVerdict" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>2. Stack the orbits</h2>
+    <p class="soft">Pick an orbit and the recording is cut into pieces that long, then piled up. A wrong orbit smears the dip away. The right one makes it pop out. Slow waves are always removed here.</p>
+    <div class="controls">
+      <div class="control" style="flex-basis:min(360px, 100%)">
+        <label for="orbit">Orbit: <b id="orbitText"></b></label>
+        <input id="orbit" type="range" min="0" step="1">
+      </div>
+      <div class="control fit" style="flex-flow:row wrap;gap:8px">
+        <button id="shorter" type="button">Slightly shorter</button>
+        <button id="longer" type="button">Slightly longer</button>
+      </div>
+      <button id="scan" class="main" type="button">Try every orbit</button>
+    </div>
+
+    <h3>All orbits stacked</h3>
+    <div class="plot"><canvas id="folded" role="img" aria-label="All orbits stacked on top of each other"></canvas><div class="tip"></div></div>
+    <p class="verdict" id="stackVerdict" aria-live="polite"></p>
+
+    <h3>How well a dip appears at each orbit</h3>
+    <div class="plot"><canvas id="spectrum" role="img" aria-label="Score of every orbit tried"></canvas><div class="tip"></div></div>
+  </section>
+
+  <section>
+    <h2>3. Check the answer</h2>
+    <p class="soft">Have a go first. No peeking.</p>
+    <button id="reveal" type="button" aria-expanded="false">Show what astronomers know</button>
+    <div id="answer" hidden></div>
+  </section>
+</main>
+<script src="stars_data.js"></script>
+<script src="finder.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

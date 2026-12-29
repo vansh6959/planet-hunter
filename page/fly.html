@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet Hunter: fly there</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .space { position: relative; margin-top: 20px; border: 1px solid var(--edge); border-radius: 8px; overflow: hidden; background: #000000; }
+  #view { height: min(62vh, 620px); min-height: 340px; cursor: grab; touch-action: pan-y; }
+  #view:active { cursor: grabbing; }
+  .note { position: absolute; background: rgb(0 0 0 / .72); border-radius: 4px; padding: 4px 10px; font-size: 14px; pointer-events: none; }
+  #guess { right: 12px; bottom: 12px; }
+  #where { left: 12px; top: 12px; }
+  #pointer { position: absolute; top: 0; left: 0; pointer-events: none; font-size: 13px; padding-left: 22px; line-height: 16px; visibility: hidden; text-shadow: 0 0 4px #000000; }
+  #pointer::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border: 1.5px solid var(--ink); border-radius: 50%; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  button[aria-pressed=true] { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+  #curve { height: 220px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px 40px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 8px 0; }
+  dt { color: var(--soft); }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Fly there</h1>
+      <p class="soft" style="margin:4px 0 0">The planets we found, drawn at their true size and distance. <a href="index.html">Back to the graphs</a></p>
+    </div>
+    <div class="control fit">
+      <label for="planet">Planet</label>
+      <select id="planet"></select>
+    </div>
+  </header>
+
+  <div class="space">
+    <canvas id="view" role="img" aria-label="3D view of the star and its planet"></canvas>
+    <div id="pointer"></div>
+    <div class="note" id="where"></div>
+    <div class="note" id="guess">Artist's guess, not a photo</div>
+  </div>
+
+  <div class="controls">
+    <div class="buttons">
+      <button type="button" data-mode="overview">Whole orbit</button>
+      <button type="button" data-mode="tess">Watch it cross</button>
+      <button type="button" data-mode="visit">Visit the planet</button>
+      <button type="button" id="fly" class="main">Fly there again</button>
+    </div>
+    <div class="control">
+      <label for="clock">Time: <b id="clockText"></b></label>
+      <input id="clock" type="range" min="0" max="1000" step="1" value="0">
+    </div>
+    <button type="button" id="play">Pause</button>
+  </div>
+  <p class="soft">Drag the picture to look around. Scroll over it to zoom.</p>
+
+  <section>
+    <h2>The real dip</h2>
+    <p class="soft">These dots are real TESS data, stacked. The white line is where the planet in the picture is right now. Press "Watch it cross" to see the planet draw the U.</p>
+    <canvas id="curve" role="img" aria-label="Stacked brightness of the star around the dip"></canvas>
+    <p class="verdict" id="status"></p>
+  </section>
+
+  <section>
+    <h2>What is real here?</h2>
+    <div class="two">
+      <div><h3>We measured it</h3><dl id="measured"></dl></div>
+      <div><h3>Other astronomers measured it</h3><dl id="published"></dl></div>
+    </div>
+    <h3>Made up</h3>
+    <p id="invented"></p>
+  </section>
+</main>
+<script src="planets_data.js"></script>
+<script src="space.js"></script>
+<script src="fly.js"></script>
+</body>
+</html>
