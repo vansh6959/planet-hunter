@@ -123,7 +123,11 @@ def each_dip(time, light, orbit, middle, hours):
 
 def search(time, light):
     """Run every step on one star. "found" is True only if all the checks pass."""
-    flat = flatten(time, light)
+    return search_flat(time, flatten(time, light))
+
+
+def search_flat(time, flat):
+    """The same, for a recording whose waves are already gone."""
     length = time[-1] - time[0]
     grouped = group(time, flat, BIN_MINUTES)
     noise = 1.4826 * np.median(np.abs(flat - np.median(flat)))

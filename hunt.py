@@ -15,6 +15,7 @@ from pathlib import Path
 import stack_planet
 from find_planet import load_star, planet_radius
 from stars import DATA, fetch
+from wave_remover import clean
 
 HERE = Path(__file__).parent
 RESULTS = HERE / "hunt_results.json"
@@ -31,9 +32,10 @@ def file_for(star):
 
 def check(star):
     time, light = load_star(file_for(star))
-    answer = stack_planet.search(time, light)
+    time, flat, how = clean(time, light)
+    answer = stack_planet.search_flat(time, flat)
     return {
-        **star, "found": bool(answer["found"]), "why": answer["why"],
+        **star, "waves": how, "found": bool(answer["found"]), "why": answer["why"],
         "strength": float(answer["strength"]), "orbit": float(answer["orbit"]),
         "middle": float(answer["middle"]), "hours": float(answer["hours"]),
         "depth": float(answer["depth"]), "dips": len(answer["dips"]), "noise": float(answer["noise"]),

@@ -54,6 +54,28 @@ function niceSteps(from, to, about) {
 }
 const tidy = (v) => String(+v.toPrecision(4)).replace("-", "\u2212");
 
+// Marks for a brightness axis: "normal" at zero, and percent everywhere else.
+const brightnessMarks = (low, high) => niceSteps(low, high, 5).map((v) => [v, v === 0 ? "normal" : `${tidy(v)}%`]);
+
+// A dashed level line with its name written on it.
+function namedLine(graph, value, name) {
+  const { pen } = graph, y = graph.y(value);
+  pen.strokeStyle = INK;
+  pen.setLineDash([6, 5]);
+  pen.beginPath(); pen.moveTo(MARGIN.left, y); pen.lineTo(graph.right, y); pen.stroke();
+  pen.setLineDash([]);
+  nameTag(graph, name, graph.right - pen.measureText(name).width / 2 - 10, y + 13);
+}
+function nameTag(graph, name, px, py) {
+  const { pen } = graph, half = pen.measureText(name).width / 2 + 6;
+  pen.fillStyle = "#191919";
+  pen.fillRect(px - half, py - 9, 2 * half, 18);
+  pen.fillStyle = INK;
+  pen.textAlign = "center";
+  pen.textBaseline = "middle";
+  pen.fillText(name, px, py);
+}
+
 function dots(graph, xs, ys, colour, size) {
   graph.pen.fillStyle = colour;
   for (let i = 0; i < xs.length; i++) {

@@ -3,14 +3,13 @@
 // ------------------------------------------------------------ CHANGE THESE
 const SIZES = [0.3, 12];    // smallest and biggest planet, in Earth widths
 const YEARS = [0.5, 13];    // shortest and longest year, in days (the finder only searches up to 10)
-const RESTLESS = 1.5;       // a star whose own changes are this many times its noise gets a warning
 const RIGHT_YEAR = 0.002;   // the finder's year must be this close to yours (0.2%)
 
 const EARTHS_PER_SUN = 109.1;
 const SUN_RADII_PER_AU = 215.03;
 const HOURS_SHOWN = 6;
 
-const game = { star: null, hidden: null, planet: null, last: null, tries: [], guesses: 0, right: 0, busy: false };
+const game = { star: null, base: null, calmed: null, hidden: null, planet: null, last: null, tries: [], guesses: 0, right: 0, busy: false };
 
 // ------------------------------------------------------------ hiding a planet
 const between = ([low, high], percent) => low * (high / low) ** (percent / 100);
@@ -30,20 +29,24 @@ function blocked(planet, hours) {
   return covered * planet.width ** 2;
 }
 
-function hidePlanet() {
-  const { star } = game, planet = game.planet = readPlanet();
+function darken(star, light, planet) {  // put the planet's dips into a recording
   const reach = (1 + planet.width) / planet.distance * planet.year * 12 / Math.PI * 1.1;  // hours
-  const flat = Float64Array.from(star.flat);
-  const readings = new Map();
-  for (let i = 0; i < flat.length; i++) {
+  const out = Float64Array.from(light), readings = new Map();
+  for (let i = 0; i < out.length; i++) {
     const hours = hoursFromDip(star.time[i], planet.year, planet.first);
     if (Math.abs(hours) > reach) continue;
     const dark = blocked(planet, hours);
     if (!dark) continue;
-    flat[i] = (1 + flat[i]) * (1 - dark) - 1;
+    out[i] = (1 + out[i]) * (1 - dark) - 1;
     const number = Math.round((star.time[i] - planet.first) / planet.year);
     readings.set(number, (readings.get(number) || 0) + 1);
   }
+  return { light: out, readings };
+}
+
+function hidePlanet() {
+  const { base: star } = game, planet = game.planet = readPlanet();
+  const { light: flat, readings } = darken(star, star.flat, planet);
   const fullDip = Math.max(...readings.values(), 1);
   planet.dips = [...readings].filter(([, n]) => n > fullDip / 2).map(([number]) => planet.first + number * planet.year);
   game.hidden = { ...star, flat };
@@ -88,8 +91,8 @@ function explain(outcome, judged, planet) {
     return `Your planet only made ${planet.dips.length} full ${planet.dips.length === 1 ? "dip" : "dips"} while TESS was recording. The finder wants at least ${SETTINGS.minDips}, because two dips always look evenly spaced.`;
   }
   if (planet.year > SETTINGS.longestOrbit) return `The finder only tries years up to ${SETTINGS.longestOrbit} days. ${strength}`;
-  if (game.star.restless > RESTLESS) {
-    return `This star's own ups and downs are too quick for the wave remover, and they drown your dip. ${strength} The finder struggles with stars like this.`;
+  if (game.base.restless > WAVES.restless) {
+    return `This star's own ups and downs drown your dip. ${strength} ${game.calmed ? "Try again with its quick waves removed." : "Even our stronger wave remover cannot calm this star."}`;
   }
   if (judged.strength < SETTINGS.strengthLimit) return `The stacked dip does not stand out enough from the other bumps. ${strength} Try a bigger planet, or a shorter year for more dips.`;
   return `It noticed something, but ${judged.why}.`;
@@ -98,14 +101,20 @@ function explain(outcome, judged, planet) {
 async function play(guess) {
   if (game.busy) return;
   setBusy(true);
-  const { star, planet, hidden } = game;
+  const { star, planet } = game;
+  let { hidden } = game;
   $("why").textContent = "";
+  if (usingStrong()) {  // the real test: hide it in the untouched light, then remove the waves
+    $("result").textContent = "Removing the star's waves";
+    await new Promise((done) => setTimeout(done, 30));
+    hidden = calmDown(star, darken(star, star.raw, planet).light) || hidden;
+  }
   const judged = await hunt(hidden, (done, all) => { $("result").textContent = `Trying year ${done} of ${all}`; });
   const outcome = compare(judged, planet);
   const guessedRight = (guess === "yes") === (outcome !== "missed");
   game.guesses++;
   if (guessedRight) game.right++;
-  game.tries.push({ star: star.name, earths: planet.earths, year: planet.year, outcome });
+  game.tries.push({ star: triesKey(), earths: planet.earths, year: planet.year, outcome });
   game.last = { judged, hidden };
   const headline = { caught: "Caught!", "wrong year": "Caught, but with the wrong year.", missed: "Missed! Your planet stays hidden." }[outcome];
   $("result").innerHTML = `<b>${headline}</b> ${guessedRight ? "You called it." : "You guessed wrong this time."}`;
@@ -118,12 +127,12 @@ async function play(guess) {
 }
 function setBusy(busy) {
   game.busy = busy;
-  for (const control of document.querySelectorAll("[data-guess], #size, #year, #star")) control.disabled = busy;
+  for (const control of document.querySelectorAll("[data-guess], #size, #year, #star, #strong")) control.disabled = busy;
 }
 
 // ------------------------------------------------------------ graphs
 function drawRecording() {
-  const { star, hidden, planet } = game;
+  const { base: star, hidden, planet } = game;
   const percent = hidden.flat.map((v) => v * 100);
   const [low, high] = range(percent, 0.0005, 0.9995), room = (high - low) * 0.15;
   const graph = openGraph($("recording"), [star.start, star.start + star.length], [low - room, high + room / 2],
@@ -175,7 +184,7 @@ function drawTries() {
     else { pen.arc(x, y, 5, 0, 7); if (outcome === "caught") pen.fill(); else pen.stroke(); }
     pen.lineWidth = 1;
   };
-  const mine = game.tries.filter((t) => t.star === game.star.name);
+  const mine = game.tries.filter((t) => t.star === triesKey());
   for (const t of mine) mark(graph.x(t.year), graph.y(Math.log(t.earths)), t.outcome);
   // Where your current planet would land.
   pen.strokeStyle = INK;
@@ -196,13 +205,13 @@ function drawTries() {
 // ------------------------------------------------------------ controls
 function update() {
   hidePlanet();
-  const { planet, star } = game, dips = planet.dips.length;
+  const { planet, base: star } = game, dips = planet.dips.length;
   $("sizeText").textContent = `${planet.earths} \u00d7 Earth${planet.earths >= 11 ? " (about Jupiter)" : ""}`;
   $("yearText").textContent = `${planet.year} days`;
   $("size").setAttribute("aria-valuetext", $("sizeText").textContent);
   $("year").setAttribute("aria-valuetext", $("yearText").textContent);
   $("facts").innerHTML = `This star is ${star.radius.toFixed(2)} times as wide as our Sun. Your planet blocks <b class="number">${(planet.width ** 2 * 100).toFixed(4)}%</b> of its light.
-    The noise in one reading is <b class="number">${(star.noise * 100).toFixed(3)}%</b>. TESS recorded <b class="number">${dips}</b> of its dips.${star.restless > RESTLESS ? ` Careful: this star keeps changing by itself, about ${star.restless.toFixed(1)} times more than its noise.` : ""}`;
+    The noise in one reading is <b class="number">${(star.noise * 100).toFixed(3)}%</b>. TESS recorded <b class="number">${dips}</b> of its dips.${star.restless > WAVES.restless ? ` Careful: this star keeps changing by itself, about ${star.restless.toFixed(1)} times more than its noise.` : ""}`;
   drawRecording();
   drawTries();
 }
@@ -219,13 +228,25 @@ function chooseStar(name) {
     time: Float64Array.from(unpack(packed.time, Uint16Array), (v) => packed.start + v / 65535 * packed.length),
     flat: Float64Array.from(unpack(packed.flat, Int16Array), (v) => v / 1e6),
   };
-  star.noise = measureNoise(star.flat);
-  star.restless = spread(star.flat) / star.noise;
-  game.star = star;
+  if (packed.raw) star.raw = Float64Array.from(unpack(packed.raw, Int16Array), (v) => v / 1e6);
+  game.star = measured(star);
+  const calmed = star.raw && calmDown(star);
+  game.calmed = calmed ? measured(calmed) : null;
+  $("strongBox").hidden = !calmed;
   newPlanetSpot();
+  chooseWaves();
+}
+function measured(star) {
+  return { ...star, noise: measureNoise(star.flat), restless: restlessness(star.flat) };
+}
+const usingStrong = () => Boolean(game.calmed) && $("strong").checked;
+const triesKey = () => `${game.star.name}${usingStrong() ? ", waves removed" : ""}`;  // each way gets its own map
+function chooseWaves() {
+  game.base = usingStrong() ? game.calmed : game.star;
   clearResult();
   update();
 }
+$("strong").addEventListener("change", chooseWaves);
 for (const star of GAME_STARS) $("star").append(new Option(star.name));
 $("star").addEventListener("change", () => chooseStar($("star").value));
 for (const id of ["size", "year"]) $(id).addEventListener("input", () => { clearResult(); update(); });

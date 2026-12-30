@@ -14,6 +14,7 @@ from build_page_data import pack
 from find_planet import load_star
 from stack_planet import flatten
 from stars import DATA, file_for
+from wave_remover import RESTLESS, restlessness
 
 OUTPUT = Path(__file__).parent / "page" / "game_data.js"
 
@@ -34,11 +35,15 @@ def main():
     for name, tic, path, radius, mass in STARS:
         time, light = load_star(path)
         length = time[-1] - time[0]
+        limits = -32767, 32767
+        flat = flatten(time, light)
+        # Restless stars also need the untouched light, so the page can remove their quick waves.
+        extra = {"raw": pack(np.clip((light - 1) * 1e6, *limits), "<i2")} if restlessness(flat) > RESTLESS else {}
         stars.append({
             "name": name, "tic": tic, "start": time[0], "length": length,
             "radius": radius or hunted[tic]["radius"], "mass": mass or hunted[tic]["mass"],
             "time": pack((time - time[0]) / length * 65535, "<u2"),
-            "flat": pack(np.clip((flatten(time, light) - 1) * 1e6, -32767, 32767), "<i2"),
+            "flat": pack(np.clip((flat - 1) * 1e6, *limits), "<i2"), **extra,
         })
     OUTPUT.write_text("// Made by build_game_data.py. Do not edit by hand.\n"
                       f"const GAME_STARS = {json.dumps(stars)};\n", encoding="utf-8")

@@ -1,0 +1,13 @@
+{
+  "name": "planet-hunter",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "app": "tauri dev",
+    "build": "node build_app.js",
+    "installer": "node build_app.js installer"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

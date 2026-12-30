@@ -1,0 +1,19 @@
+[package]
+name = "planet-hunter"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# Uses the secure connections built into Windows
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+
+# Smaller finished app, slower to build
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

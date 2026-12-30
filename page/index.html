@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planet Hunter</title>
+<link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <header>
     <div>
-      <h1>Planet Hunter</h1>
+      <h1><img src="logo.svg" alt="" width="44" height="44">Planet Hunter</h1>
       <p class="soft" style="margin:4px 0 0">Real star recordings from NASA's TESS telescope. Find the planet yourself, then <a id="flyLink" href="fly.html">fly there in 3D</a> or <a href="hide.html">hide a planet of your own</a>.</p>
     </div>
     <div class="control fit">
@@ -19,49 +20,108 @@
     </div>
   </header>
 
-  <section>
-    <h2>1. Catch dips with a limit</h2>
-    <p class="soft">Each blue dot is one brightness reading. Dots below the dashed line turn orange. Drag the line, or use the slider.</p>
-    <div class="controls">
+  <section id="huntBox" hidden>
+    <h2>Open any star</h2>
+    <p class="soft">Type a star's TIC number, its ID in NASA's TESS catalogue. The app downloads its recording, about 2 MB.</p>
+    <form class="controls" id="huntForm">
       <div class="control">
-        <label for="limit">Limit: <b id="limitText"></b></label>
-        <input id="limit" type="range" min="0.5" max="25" step="0.5" value="5">
+        <label for="tic">TIC number</label>
+        <input id="tic" type="text" inputmode="numeric" autocomplete="off" placeholder="307210830">
       </div>
-      <div class="control">
-        <label for="points">Low readings in a row to make a dip: <b id="pointsText"></b></label>
-        <input id="points" type="range" min="1" max="20" step="1" value="5">
+      <button id="open" class="main" type="submit">Open star</button>
+      <div class="control" id="recordingBox" hidden>
+        <label for="recordings">Recording (each is about 27 days)</label>
+        <select id="recordings"></select>
       </div>
-      <label class="tick"><input id="smooth" type="checkbox"> Remove slow waves</label>
-    </div>
-    <div class="plot"><canvas id="recording" role="img" aria-label="Brightness of the star over time"></canvas><div class="tip"></div></div>
-    <p class="verdict" id="simpleVerdict" aria-live="polite"></p>
+    </form>
+    <p id="huntStatus" class="verdict" aria-live="polite" hidden></p>
   </section>
 
   <section>
-    <h2>2. Stack the orbits</h2>
-    <p class="soft">Pick an orbit and the recording is cut into pieces that long, then piled up. A wrong orbit smears the dip away. The right one makes it pop out. Slow waves are always removed here.</p>
+    <h2>1. Look for big dips</h2>
+    <p class="soft">When a planet passes in front of its star, the star gets a little dimmer. Look for dips that go below your line.</p>
+    <div class="controls">
+      <div class="control">
+        <label for="limit">Your line: <b id="limitText"></b></label>
+        <input id="limit" type="range" min="0.5" max="25" step="0.5" value="5">
+        <div class="ends soft"><span>Loose: noise gets in</span><span>Strict: planets get missed</span></div>
+      </div>
+      <label class="tick" id="strongBox" hidden><input id="strong" type="checkbox"> Remove quick waves too</label>
+    </div>
+
+    <h3>The whole recording, <span id="recordingDays"></span> days</h3>
+    <div class="plot"><canvas id="recording" role="img" aria-label="Brightness of the star over time"></canvas><div class="tip"></div></div>
+    <ul class="key soft">
+      <li><i class="dot blue"></i>Normal brightness</li>
+      <li><i class="dot orange"></i>Dimmer than your line</li>
+      <li>▲ Counted as a dip</li>
+      <li>△ A dip at an odd time</li>
+    </ul>
+    <p class="verdict" id="simpleVerdict" aria-live="polite"></p>
+
+    <h3 id="zoomTitle">One dip, up close</h3>
+    <p class="soft">Every dip above is squeezed into a thin stripe. Here is one stretched out. Click anywhere on the graph above to zoom in there.</p>
+    <div class="plot"><canvas id="zoom" role="img" aria-label="One part of the recording, up close"></canvas><div class="tip"></div></div>
+    <div class="row">
+      <button id="previousDip" type="button">Previous dip</button>
+      <button id="nextDip" type="button">Next dip</button>
+      <p id="zoomText" aria-live="polite"></p>
+    </div>
+
+    <details>
+      <summary>More controls</summary>
+      <div class="controls">
+        <div class="control">
+          <label for="points">Orange dots in a row needed for a dip: <b id="pointsText"></b></label>
+          <input id="points" type="range" min="1" max="20" step="1" value="5">
+        </div>
+        <label class="tick"><input id="smooth" type="checkbox"> Remove the star's own slow waves</label>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>2. Find small dips by stacking</h2>
+    <p class="soft">Small dips hide in the noise. So we cut the recording into strips, one orbit long, and lay them on top of each other. Noise fades away and a real dip stays. The button finds the right strip length for you.</p>
+    <button id="scan" class="main" type="button">Try every orbit</button>
+
+    <h3>All strips on top of each other</h3>
+    <div class="plot"><canvas id="folded" role="img" aria-label="All orbits stacked on top of each other"></canvas><div class="tip"></div></div>
+    <ul class="key soft">
+      <li><i class="dot blue"></i>One reading</li>
+      <li><i class="dot orange big"></i>Average of many readings. Watch these!</li>
+    </ul>
+    <div class="meter" aria-hidden="true"><div id="meterFill"></div><i></i></div>
+    <div class="ends soft" aria-hidden="true"><span>Just noise</span><span class="needed">needed: 9</span><span>Clear dip</span></div>
+    <p class="verdict" id="stackVerdict" aria-live="polite"></p>
+
     <div class="controls">
       <div class="control" style="flex-basis:min(360px, 100%)">
-        <label for="orbit">Orbit: <b id="orbitText"></b></label>
+        <label for="orbit">Or try an orbit yourself: <b id="orbitText"></b></label>
         <input id="orbit" type="range" min="0" step="1">
       </div>
       <div class="control fit" style="flex-flow:row wrap;gap:8px">
         <button id="shorter" type="button">Slightly shorter</button>
         <button id="longer" type="button">Slightly longer</button>
       </div>
-      <button id="scan" class="main" type="button">Try every orbit</button>
     </div>
+    <details>
+      <summary>Show the score of every orbit</summary>
+      <p class="soft">The tallest spike is the best orbit. Click a spike to stack at that orbit.</p>
+      <div class="plot"><canvas id="spectrum" role="img" aria-label="Score of every orbit tried"></canvas><div class="tip"></div></div>
+    </details>
+  </section>
 
-    <h3>All orbits stacked</h3>
-    <div class="plot"><canvas id="folded" role="img" aria-label="All orbits stacked on top of each other"></canvas><div class="tip"></div></div>
-    <p class="verdict" id="stackVerdict" aria-live="polite"></p>
-
-    <h3>How well a dip appears at each orbit</h3>
-    <div class="plot"><canvas id="spectrum" role="img" aria-label="Score of every orbit tried"></canvas><div class="tip"></div></div>
+  <section id="checkBox" hidden>
+    <h2>3. Is it a fake?</h2>
+    <p class="soft">Most dips that look like planets are not. These tests try to prove that yours is something else.</p>
+    <button id="check" class="main" type="button">Try to prove it wrong</button>
+    <span id="checkHint" class="soft"></span>
+    <div id="checkResult" aria-live="polite"></div>
   </section>
 
   <section>
-    <h2>3. Check the answer</h2>
+    <h2><span id="answerNumber">3</span>. Check the answer</h2>
     <p class="soft">Have a go first. No peeking.</p>
     <button id="reveal" type="button" aria-expanded="false">Show what astronomers know</button>
     <div id="answer" hidden></div>
@@ -69,6 +129,9 @@
 </main>
 <script src="stars_data.js"></script>
 <script src="finder.js"></script>
+<script src="waves.js"></script>
+<script src="check.js"></script>
+<script src="nasa.js"></script>
 <script src="graph.js"></script>
 <script src="page.js"></script>
 </body>

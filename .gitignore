@@ -2,3 +2,9 @@
 data/
 .venv/
 __pycache__/
+
+# The app: packages and build output
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+installer/

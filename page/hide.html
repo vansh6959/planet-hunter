@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planet Hunter: hide a planet</title>
+<link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 <style>
   #tries { height: 300px; }
@@ -36,6 +37,7 @@
         <input id="year" type="range" min="0" max="100" step="1" value="50">
       </div>
     </div>
+    <label class="tick" id="strongBox" hidden><input id="strong" type="checkbox" checked> Remove this star's quick waves</label>
     <p id="facts"></p>
     <div class="plot"><canvas id="recording" role="img" aria-label="The star's brightness with your planet hidden in it"></canvas></div>
     <p class="soft">Triangles mark where you hid the dips. The finder does not get to see them.</p>
@@ -66,6 +68,7 @@
 </main>
 <script src="game_data.js"></script>
 <script src="finder.js"></script>
+<script src="waves.js"></script>
 <script src="graph.js"></script>
 <script src="game.js"></script>
 </body>
